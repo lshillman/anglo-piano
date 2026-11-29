@@ -132,7 +132,7 @@ function saveFrame(position = compositions[comp_dropdown.value].frames.length) {
     }
     frames.splice(currentFrame + 1, 0, {bellows: getSelectionBellowsInfo(), selection: [...selection]});
     writeCompositions();
-    timeline.innerHTML += `<div class="composer-frame" data-position="${frames.length - 1}" data-bellows="${getSelectionBellowsInfo()}"><button>${frames.length}</button>`;
+    populateTimeline(); // got to re-render the whole timeline for markers to move positions along with frames
     currentFrame++; // TODO: figure out when to set currentFrame to currentFrame++ or to position arg
     selectFrames();
     scrollToCurrentFrame();
